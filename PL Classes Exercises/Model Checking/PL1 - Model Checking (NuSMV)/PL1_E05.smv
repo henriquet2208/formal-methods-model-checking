@@ -1,0 +1,17 @@
+MODULE main
+VAR
+  x: 0..14; -- Valor acumulado que pode ir de 0 até um pouco acima do limite de comparação
+  state: {S1, S2}; -- Estados possíveis
+
+ASSIGN
+  init(state) := S1; -- Estado inicial é S1
+  init(x) := 1; -- Valor inicial de x é 1
+  next(state) := case
+    state = S1 & x < 7 : S2; -- Se estiver em S1 e x < 7, vai para S2
+    state = S2 : S1; -- Se tiver em S2, volta para S1
+    TRUE : state; -- Caso contrário, permanece no estado atual
+  esac;
+  next(x) := case
+    state = S2 & x < 7 : x * 2; -- Se estiver em S2 e x < 7, dobra o valor de x
+    TRUE : x; 
+  esac;

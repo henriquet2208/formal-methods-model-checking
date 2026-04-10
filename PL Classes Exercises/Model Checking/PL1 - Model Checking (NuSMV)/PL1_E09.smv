@@ -1,0 +1,15 @@
+MODULE main
+VAR
+    state: {g,y,r};
+    action: {wait, timeout};
+ASSIGN 
+    init(state) := g;
+    next (state) := case
+        (state = g) & (action = wait): g;
+        (state = g) & (action = timeout): y;
+        (state = y) & (action = wait): y;
+        (state = y) & (action = timeout): r;
+        (state = r) & (action = wait): r;
+        (state = r) & (action = timeout): g;
+        TRUE: state;
+        esac;

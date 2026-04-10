@@ -1,0 +1,17 @@
+MODULE NAND(input1, input2)
+    DEFINE
+        output:= !(input1 & input2);
+
+MODULE XOR(input1, input2)
+    DEFINE
+        output:= input1 xor input2;
+        
+MODULE main
+    VAR
+        a1: boolean;
+        a2: boolean;
+        b1: boolean;
+        b2: boolean;
+        gate1: NAND(a1,a2);
+        gate2: NAND(b1,b2);
+        gate3: XOR(gate1.output, gate2.output);

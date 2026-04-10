@@ -1,0 +1,9 @@
+MODULE NAND(input1, input2)
+    DEFINE
+        output:= !(input1 & input2);
+        
+MODULE main
+    VAR
+        a: boolean;
+        b: boolean;
+        gate1: NAND(a,b);

@@ -1,0 +1,25 @@
+MODULE main
+VAR
+  temp: 0..40; -- A temperatura pode variar de 0 a 40
+  goal: 22..22; -- A temperatura pode variar entre 18 e 22
+  state: {off, heating, cooling, standby}; 
+  action: {press_on, press_off}; 
+
+ASSIGN
+  init(state) := off; -- Estado inicial é OFF
+  next(state) := case
+    (state = off) & (action = press_on) & (temp < goal) : heating; 
+    (state = off) & (action = press_on) & (temp > goal) : cooling; 
+    (state = heating | state = cooling | state = standby) & (action = press_off) : off; 
+    (state = heating) & (temp = goal) : standby; 
+    (state = cooling) & (temp = goal) : standby; 
+    (state = standby) & (temp < goal) : heating; 
+    (state = standby) & (temp > goal) : cooling; 
+    TRUE : state; -- Caso contrário, permanece no estado atual
+  esac;
+
+  next(temp) := 0..40;
+  next(action) := case
+    (action = press_on) : press_off;
+    (action = press_off) : press_on;
+    esac;

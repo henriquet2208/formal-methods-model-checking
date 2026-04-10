@@ -1,0 +1,20 @@
+MODULE main
+VAR
+  x: 0..50; -- x pode variar de 0 a um pouco acima do segundo limite superior para permitir transições
+  state: {S1, S2, S3}; -- Estados possíveis
+
+ASSIGN
+  init(state) := S1; -- Estado inicial é S1
+  init(x) := 0; -- Valor inicial de x é 0
+  next(state) := case
+    state = S2 & (x < 7) : S1; -- Se em S1 e x < 7, muda para S2
+    state = S2 & (x >= 7) & (x < 50) : S3; -- Se em S2 e 7 < x < 50, muda para S3
+    state = S3 : S1; -- Se em S3 e x >= 50, volta para S1
+    state = S1 : S2;
+    TRUE : state; -- Caso contrário, permanece no estado atual
+  esac;
+  next(x) := case
+    state = S1 & (x < 7) : x + 1; -- Em S1, incrementa x
+    state = S3 & (x >= 7) & (x < 50): x + 2; -- Em S3, incrementa x em 2
+    TRUE : x; -- Caso contrário, x permanece o mesmo
+  esac;

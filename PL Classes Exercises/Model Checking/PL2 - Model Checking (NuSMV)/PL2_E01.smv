@@ -1,0 +1,20 @@
+MODULE XOR(input)
+    VAR
+        r: boolean;
+    ASSIGN
+        init(r) := FALSE;
+        next (r):= r xor input;
+    DEFINE
+        output:= r xor input;
+
+MODULE NOT(input)
+    DEFINE
+        output:= !input;
+        
+MODULE main
+    VAR
+        a: boolean;
+        gate1: XOR(a);
+        gate2: NOT(gate1.output);
+    DEFINE
+        out:= gate2.output;
